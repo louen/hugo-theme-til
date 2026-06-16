@@ -9,7 +9,7 @@
   class="admonition {{ $type }} {{ with .Get "class" }}.{{ end }} not-prose"
 >
   <div class="flex items-center space-x-2 pb-2 font-semibold">
-    {{- with partial (printf "svg/%s.html" (index $svgMap $type)) }}
+    {{- with partial (printf "svg/%s.html" (index $svgMap $type)) (dict) }}
       {{ . | safeHTML }}
     {{- end }}
     <figcaption id="admonition-caption-{{ $id }}">
